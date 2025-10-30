@@ -4,6 +4,11 @@ require_once 'AppController.php';
 
 class DashboardController extends AppController{
     public function index(){
+        
+
+    }
+
+    public function dashboard() {
         $cards = [
         [
             'id' => 1,
@@ -41,13 +46,9 @@ class DashboardController extends AppController{
             'href' => '/cards/ten-of-hearts'
         ],
     ];
-    }
-
-    public function dashboard() {
-
 
         // tutaj logika logowania(sprawdzanie uzytkownika, zabezpieczenie inputu itd.)
-        return $this->render("dashboard", ['items' => cards]);
+        return $this->render("dashboard", ['items' => $cards]);
     }
 
 }
