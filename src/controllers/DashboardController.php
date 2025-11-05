@@ -3,12 +3,9 @@
 require_once 'AppController.php';
 
 class DashboardController extends AppController{
-    public function index(){
-        
-
-    }
-
     public function dashboard() {
+        // tutaj logika logowania(sprawdzanie uzytkownika, zabezpieczenie inputu itd.)
+
         $cards = [
         [
             'id' => 1,
@@ -47,8 +44,7 @@ class DashboardController extends AppController{
         ],
     ];
 
-        // tutaj logika logowania(sprawdzanie uzytkownika, zabezpieczenie inputu itd.)
-        return $this->render("dashboard", ['items' => $cards]);
+    return $this->render("dashboard", ['cards' => $cards]);
     }
 
 }

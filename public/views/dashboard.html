@@ -17,12 +17,22 @@
     </nav>
     <div class="container">
         <aside>
-            <p>MOJ TOOLBAR</p>
+            <p>PODRECZNE MENU</p>
         </aside>
         <main>
             <h1>CARDS</h1>
-            <ul>
-            </ul>
+            <!-- TODO display list of cards -->
+             <ul>
+                    <?php foreach ($cards as $card): ?>
+                <li class="card">
+                    <a href="<?= $card['href']; ?>">
+                        <img src="<?= $card['imageUrlPath']; ?>" alt="<?= $card['title']; ?>">
+                        <h2><?= $card['title']; ?></h2>
+                        <p><?= $card['subtitle']; ?></p>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+             </ul>
         </main>
     </div>
 </body>
