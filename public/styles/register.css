@@ -1,0 +1,27 @@
+h1 {
+    color : red;
+    box-shadow: rgba(0, 0, 0, 0.04) 0px 3px 5px; 
+}
+
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100vh;
+}
+
+form{
+    background-color: bisque;
+    border-radius: 1rem;
+
+    padding: 2rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+

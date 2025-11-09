@@ -28,6 +28,13 @@ require_once 'src/controllers/DashboardController.php';
 
         public static function run(string $path){
             switch($path) {
+                case 'register':
+                    $controller = Routing::$routes[$path]['controller'];
+                    $action = Routing::$routes[$path]['action'];
+
+                    $controllerObj = new $controller;
+                    $controllerObj->$action();
+                    break;
                 case 'dashboard':
                     $controller = new Routing::$routes[$path]['controller'];
                     $action = Routing::$routes[$path]['action'];
