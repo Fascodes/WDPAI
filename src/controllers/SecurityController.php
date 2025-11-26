@@ -6,6 +6,9 @@ class SecurityController extends AppController{
 
     public function login() {
 
+        $userRepository = new UserRepository();
+        $users = $userRepository.getUsers();
+
         if (!$this->isPost()){
             return $this->render("login");
         }
@@ -13,6 +16,9 @@ class SecurityController extends AppController{
 
         $email=$_POST['email'] ?? '';
         $password=$_POST['password'] ?? '';
+
+        $userRepository = new UserRepository();
+        $users = $userRepository.getUsers(); // tutaj zrobić getUser zamiast getUsers - trzeba dodać z repo do UserRepository
 
         // tutaj logika logowania(sprawdzanie uzytkownika, zabezpieczenie inputu itd.)
         // return $this->render("login");
@@ -22,10 +28,11 @@ class SecurityController extends AppController{
 
 
     public function register() {
-        if (!$this->isPost()){
-        return $this->render("register");
-        }
-        return $this->render("login", ["message" => ]);
+        // TODO tutaj dodać zapisywanie do bazy przez addUser - UserRepository
+        // if (!$this->isPost()){
+        // return $this->render("register");
+        // }
+        // return $this->render("login", ["message" => ]);
     }
 
     // zaimplementować z Teams funkcjonalność register/login 
